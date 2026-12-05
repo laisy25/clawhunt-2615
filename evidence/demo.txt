@@ -1,0 +1,19 @@
+# 端到端链路演示（真实 PostgreSQL 16.9 + 真实 Redis Stream）
+# 时间：2026-12-06T01:20:14.581443+08:00
+
+gzip 请求体 266 字节（解压后 465 字节），3 条事件其中 1 条脏数据
+POST /api/track/batch -> HTTP 202
+{
+  "batch_id": "78c70375-78d0-46a8-88ae-291cff55e2a0",
+  "accepted": 2,
+  "rejected": 1,
+  "received_at": "2026-12-05T17:20:14.611002+00:00"
+}
+X-Request-Id: demo-request-2615
+投递前队列待消费消息：0（pending 指已投递未 ACK）
+worker 一轮：messages=1 written=2 dead=0
+worker 之后 pending：0（0 表示已 ACK）
+
+track_event 中该演示组织共 2 行（伪造 contact_id 未出现）：
+  member_card_view     contact=c0efc163… ts_corrected=False client_ts==received_at=False ip_hash=e27a8265276b…
+  offline_scan         contact=c0efc163… ts_corrected=True client_ts==received_at=True ip_hash=e27a8265276b…
